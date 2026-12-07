@@ -8,6 +8,8 @@ LOG_FILE = "signals_log.csv"
 
 def get_data():
     df = yf.download(SYMBOL, period="60d", interval="1h", progress=False)
+    if df.empty:
+        raise RuntimeError("yfinance لم يُرجع بيانات")
     if isinstance(df.columns, pd.MultiIndex):
         df = df.droplevel(1, axis=1)
     return df.dropna()
