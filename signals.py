@@ -40,4 +40,4 @@ def risk_manager(votes, price):
         return "NO_TRADE", "الوكلاء مختلفون"
     side = directions[0]
     stop = price * (0.99 if side == "UP" else 1.01)
-    return side, f"اتفاق
+        return side, f"اتفاق على {side} | السعر {price:.2f} | وقف تجريبي {stop:.2f}"
