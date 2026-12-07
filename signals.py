@@ -40,4 +40,22 @@ def risk_manager(votes, price):
         return "NO_TRADE", "الوكلاء مختلفون"
     side = directions[0]
     stop = price * (0.99 if side == "UP" else 1.01)
-        return side, f"اتفاق على {side} | السعر {price:.2f} | وقف تجريبي {stop:.2f}"
+    return side, f"اتفاق على {side} | السعر {price:.2f} | وقف تجريبي {stop:.2f}"
+
+def run_once():
+    df = get_data()
+    price = df["Close"].iloc[-1]
+    votes = [news_agent(df), market_agent(df), trend_agent(df)]
+    decision, reason = risk_manager(votes, price)
+
+    row = {
+        "time": datetime.utcnow().isoformat(),
+        "price": round(float(price), 2),
+        "news": votes[0][0], "market": votes[1][0], "trend": votes[2][0],
+        "decision": decision, "reason": reason,
+    }
+    pd.DataFrame([row]).to_csv(LOG_FILE, mode="a", index=False,
+                               header=not os.path.exists(LOG_FILE))
+    print(row)
+
+run_once()
