@@ -64,3 +64,4 @@ time,price,news,market,trend,decision,reason
 2026-12-27T20:41:30.685094,3644.8,NEUTRAL,UP,DOWN,NO_TRADE,الوكلاء مختلفون
 2026-12-28T01:08:02.603739,3646.0,NEUTRAL,UP,DOWN,NO_TRADE,الوكلاء مختلفون
 2026-12-28T08:09:25.625497,3609.3,NEUTRAL,UP,UP,UP,اتفاق على UP | السعر 3609.30 | وقف تجريبي 3573.21
+2026-12-28T19:03:40.642093,3598.7,NEUTRAL,DOWN,DOWN,DOWN,اتفاق على DOWN | السعر 3598.70 | وقف تجريبي 3634.69
